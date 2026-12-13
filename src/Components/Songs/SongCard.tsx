@@ -33,7 +33,7 @@ const SongCard = ({ song }: SongCardProps) => {
   const [commandCopied, setCommandCopied] = useState(false);
 
   const songLength = formatSongLength(song.songLength);
-  const command = `!sr ${song.id}`;
+  const command = `!rsr ${song.artistName} ${song.songName}`;
 
   const arrangementsWithTuning = useMemo(() => {
     return song.arrangements.map((arrangement) => {
@@ -209,14 +209,13 @@ const SongCard = ({ song }: SongCardProps) => {
             <div className="flex items-start justify-start lg:justify-end">
               <button
                 type="button"
-                disabled
                 onClick={handleCopyCommand}
                 className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white transition hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Copy size={16} />
                 {commandCopied
-                  ? "Command copied!"
-                  : `Command: ${command} (disabled)`}
+                  ? "Command copied"
+                  : `!rsr : click to Copy command`}
               </button>
             </div>
           </div>
